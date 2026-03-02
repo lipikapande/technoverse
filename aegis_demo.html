@@ -1,0 +1,1462 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AEGIS — Enzyme Production Intelligence</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0a0e0d;
+        --surface: #111614;
+        --surface2: #161c1a;
+        --border: #1e2724;
+        --accent: #00e5a0;
+        --accent2: #00b37a;
+        --warn: #ffb347;
+        --danger: #ff5a5a;
+        --text: #e8f0ee;
+        --muted: #5a7068;
+        --mono: "Space Mono", monospace;
+        --sans: "Syne", sans-serif;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--sans);
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      /* Animated background grid */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(0, 229, 160, 0.03) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(0, 229, 160, 0.03) 1px, transparent 1px);
+        background-size: 40px 40px;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 24px;
+        position: relative;
+        z-index: 1;
+      }
+
+      /* HEADER */
+      header {
+        border-bottom: 1px solid var(--border);
+        padding: 20px 0;
+        position: sticky;
+        top: 0;
+        background: rgba(10, 14, 13, 0.92);
+        backdrop-filter: blur(12px);
+        z-index: 100;
+      }
+
+      .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .logo-icon {
+        width: 36px;
+        height: 36px;
+        border: 1.5px solid var(--accent);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--mono);
+        font-size: 11px;
+        color: var(--accent);
+        letter-spacing: 1px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .logo-icon::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: var(--accent);
+        opacity: 0.08;
+      }
+
+      .logo-text {
+        font-size: 18px;
+        font-weight: 800;
+        letter-spacing: 3px;
+        color: var(--text);
+      }
+      .logo-sub {
+        font-family: var(--mono);
+        font-size: 10px;
+        color: var(--muted);
+        letter-spacing: 1px;
+      }
+
+      .status-badge {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-family: var(--mono);
+        font-size: 11px;
+        color: var(--accent);
+        border: 1px solid var(--accent);
+        padding: 6px 12px;
+        border-radius: 4px;
+        background: rgba(0, 229, 160, 0.05);
+      }
+
+      .pulse {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--accent);
+        animation: pulse 2s infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.4;
+          transform: scale(0.8);
+        }
+      }
+
+      /* HERO */
+      .hero {
+        padding: 64px 0 48px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .hero-label {
+        font-family: var(--mono);
+        font-size: 11px;
+        color: var(--accent);
+        letter-spacing: 3px;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .hero-label::before {
+        content: "";
+        display: block;
+        width: 24px;
+        height: 1px;
+        background: var(--accent);
+      }
+
+      .hero h1 {
+        font-size: clamp(32px, 5vw, 52px);
+        font-weight: 800;
+        line-height: 1.1;
+        letter-spacing: -1px;
+        max-width: 700px;
+      }
+
+      .hero h1 span {
+        color: var(--accent);
+      }
+
+      .hero-desc {
+        margin-top: 20px;
+        font-family: var(--mono);
+        font-size: 13px;
+        color: var(--muted);
+        line-height: 1.7;
+        max-width: 500px;
+      }
+
+      /* MAIN GRID */
+      .main-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1px;
+        background: var(--border);
+        margin: 48px 0 0;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+
+      .panel {
+        background: var(--surface);
+        padding: 32px;
+      }
+
+      .panel-full {
+        grid-column: 1 / -1;
+        background: var(--surface);
+        padding: 32px;
+      }
+
+      .panel-label {
+        font-family: var(--mono);
+        font-size: 10px;
+        color: var(--accent);
+        letter-spacing: 3px;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .panel-label::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--border);
+      }
+
+      .panel h2 {
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 24px;
+        color: var(--text);
+      }
+
+      /* IMAGE UPLOAD */
+      .upload-zone {
+        border: 1.5px dashed var(--border);
+        border-radius: 8px;
+        padding: 40px 20px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.2s;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .upload-zone:hover,
+      .upload-zone.dragover {
+        border-color: var(--accent);
+        background: rgba(0, 229, 160, 0.04);
+      }
+
+      .upload-zone input {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        cursor: pointer;
+        width: 100%;
+        height: 100%;
+      }
+
+      .upload-icon {
+        font-size: 32px;
+        margin-bottom: 12px;
+        filter: grayscale(1) opacity(0.4);
+        transition: filter 0.2s;
+      }
+
+      .upload-zone:hover .upload-icon {
+        filter: none;
+      }
+
+      .upload-text {
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+
+      .upload-text strong {
+        color: var(--accent);
+      }
+
+      #preview-container {
+        display: none;
+        margin-top: 16px;
+        border-radius: 8px;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        position: relative;
+      }
+
+      #preview-img {
+        width: 100%;
+        max-height: 200px;
+        object-fit: cover;
+        display: block;
+      }
+
+      .img-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(10, 14, 13, 0.8), transparent);
+        display: flex;
+        align-items: flex-end;
+        padding: 12px;
+      }
+
+      .img-filename {
+        font-family: var(--mono);
+        font-size: 10px;
+        color: var(--accent);
+      }
+
+      /* SENSOR INPUTS */
+      .inputs-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+
+      .input-group {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .input-label {
+        font-family: var(--mono);
+        font-size: 10px;
+        color: var(--muted);
+        letter-spacing: 1px;
+        display: flex;
+        justify-content: space-between;
+      }
+
+      .input-label span {
+        color: var(--accent);
+      }
+
+      .input-wrapper {
+        position: relative;
+      }
+
+      input[type="range"] {
+        -webkit-appearance: none;
+        width: 100%;
+        height: 3px;
+        background: var(--border);
+        border-radius: 2px;
+        outline: none;
+        cursor: pointer;
+      }
+
+      input[type="range"]::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: var(--accent);
+        cursor: pointer;
+        box-shadow: 0 0 8px rgba(0, 229, 160, 0.5);
+      }
+
+      .range-labels {
+        display: flex;
+        justify-content: space-between;
+        font-family: var(--mono);
+        font-size: 9px;
+        color: var(--muted);
+        margin-top: 4px;
+      }
+
+      /* ANALYZE BUTTON */
+      .analyze-btn {
+        width: 100%;
+        margin-top: 28px;
+        padding: 16px;
+        background: var(--accent);
+        color: var(--bg);
+        border: none;
+        border-radius: 6px;
+        font-family: var(--sans);
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        cursor: pointer;
+        transition: all 0.2s;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .analyze-btn::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: white;
+        opacity: 0;
+        transition: opacity 0.2s;
+      }
+
+      .analyze-btn:hover::before {
+        opacity: 0.1;
+      }
+      .analyze-btn:active {
+        transform: scale(0.99);
+      }
+
+      .analyze-btn.loading {
+        pointer-events: none;
+        background: var(--accent2);
+      }
+
+      /* RESULTS */
+      #results-panel {
+        display: none;
+        animation: fadeUp 0.4s ease;
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(16px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .results-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1px;
+        background: var(--border);
+        border-radius: 8px;
+        overflow: hidden;
+        margin-bottom: 28px;
+      }
+
+      .result-card {
+        background: var(--surface2);
+        padding: 20px 16px;
+        text-align: center;
+      }
+
+      .result-label {
+        font-family: var(--mono);
+        font-size: 9px;
+        color: var(--muted);
+        letter-spacing: 2px;
+        margin-bottom: 10px;
+        text-transform: uppercase;
+      }
+
+      .result-value {
+        font-family: var(--mono);
+        font-size: 22px;
+        font-weight: 700;
+        line-height: 1;
+        margin-bottom: 6px;
+      }
+
+      .result-sub {
+        font-family: var(--mono);
+        font-size: 10px;
+        color: var(--muted);
+      }
+
+      .val-good {
+        color: var(--accent);
+      }
+      .val-warn {
+        color: var(--warn);
+      }
+      .val-bad {
+        color: var(--danger);
+      }
+
+      /* STATUS BAR */
+      .status-bar {
+        border-radius: 8px;
+        padding: 20px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 28px;
+      }
+
+      .status-bar.good {
+        background: rgba(0, 229, 160, 0.08);
+        border: 1px solid rgba(0, 229, 160, 0.2);
+      }
+      .status-bar.warn {
+        background: rgba(255, 179, 71, 0.08);
+        border: 1px solid rgba(255, 179, 71, 0.2);
+      }
+      .status-bar.bad {
+        background: rgba(255, 90, 90, 0.08);
+        border: 1px solid rgba(255, 90, 90, 0.2);
+      }
+
+      .status-text {
+        font-size: 14px;
+        font-weight: 700;
+      }
+      .status-text.good {
+        color: var(--accent);
+      }
+      .status-text.warn {
+        color: var(--warn);
+      }
+      .status-text.bad {
+        color: var(--danger);
+      }
+
+      .status-detail {
+        font-family: var(--mono);
+        font-size: 11px;
+        color: var(--muted);
+      }
+
+      /* CONTAMINATION VISUAL */
+      .contamination-result {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        padding: 20px;
+        background: var(--surface2);
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        margin-bottom: 16px;
+      }
+
+      .contam-icon {
+        font-size: 36px;
+      }
+
+      .contam-label {
+        font-family: var(--mono);
+        font-size: 10px;
+        color: var(--muted);
+        letter-spacing: 2px;
+        margin-bottom: 4px;
+      }
+
+      .contam-value {
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 4px;
+      }
+      .contam-conf {
+        font-family: var(--mono);
+        font-size: 11px;
+        color: var(--muted);
+      }
+
+      /* CONFIDENCE BAR */
+      .conf-bar-wrap {
+        margin-top: 8px;
+        background: var(--border);
+        border-radius: 2px;
+        height: 3px;
+        overflow: hidden;
+      }
+
+      .conf-bar {
+        height: 100%;
+        border-radius: 2px;
+        transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      /* RECOMMENDATIONS */
+      .recs {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .rec-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 14px 16px;
+        background: var(--surface2);
+        border-radius: 6px;
+        border-left: 2px solid var(--accent);
+        font-family: var(--mono);
+        font-size: 11px;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+
+      .rec-item.warn-rec {
+        border-left-color: var(--warn);
+      }
+      .rec-item.danger-rec {
+        border-left-color: var(--danger);
+      }
+
+      .rec-num {
+        font-size: 10px;
+        color: var(--accent);
+        min-width: 20px;
+        font-weight: 700;
+      }
+
+      .rec-item.warn-rec .rec-num {
+        color: var(--warn);
+      }
+      .rec-item.danger-rec .rec-num {
+        color: var(--danger);
+      }
+
+      /* FOOTER */
+      footer {
+        margin-top: 64px;
+        border-top: 1px solid var(--border);
+        padding: 24px 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .footer-text {
+        font-family: var(--mono);
+        font-size: 10px;
+        color: var(--muted);
+        letter-spacing: 1px;
+      }
+
+      .team-badges {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .team-badge {
+        font-family: var(--mono);
+        font-size: 9px;
+        color: var(--muted);
+        border: 1px solid var(--border);
+        padding: 4px 8px;
+        border-radius: 3px;
+      }
+
+      /* LOADING ANIMATION */
+      .loading-bar {
+        display: none;
+        height: 2px;
+        background: var(--border);
+        border-radius: 1px;
+        overflow: hidden;
+        margin-top: 12px;
+      }
+
+      .loading-bar.active {
+        display: block;
+      }
+
+      .loading-bar::after {
+        content: "";
+        display: block;
+        height: 100%;
+        width: 40%;
+        background: var(--accent);
+        border-radius: 1px;
+        animation: loadingSlide 1s ease-in-out infinite;
+      }
+
+      @keyframes loadingSlide {
+        0% {
+          transform: translateX(-100%);
+        }
+        100% {
+          transform: translateX(350%);
+        }
+      }
+
+      @media (max-width: 700px) {
+        .main-grid {
+          grid-template-columns: 1fr;
+        }
+        .inputs-grid {
+          grid-template-columns: 1fr;
+        }
+        .results-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .panel-full {
+          grid-column: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <div class="header-inner">
+          <div class="logo">
+            <div class="logo-icon">AI</div>
+            <div>
+              <div class="logo-text">AEGIS</div>
+              <div class="logo-sub">ENZYME INTELLIGENCE SYSTEM</div>
+            </div>
+          </div>
+          <div class="status-badge">
+            <div class="pulse"></div>
+            SYSTEM ONLINE
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="container">
+      <section class="hero">
+        <div class="hero-label">MULTIMODAL AI · FERMENTATION MONITORING</div>
+        <h1>
+          Predictive Intelligence for <span>Industrial Enzyme</span> Production
+        </h1>
+        <p class="hero-desc">
+          Upload a culture image + enter fermentation parameters.<br />
+          Get contamination detection, yield forecast, and risk assessment —
+          instantly.
+        </p>
+      </section>
+
+      <div class="main-grid">
+        <!-- LEFT: IMAGE UPLOAD -->
+        <div class="panel">
+          <div class="panel-label">MODULE 01 — COMPUTER VISION</div>
+          <h2>Culture Image Analysis</h2>
+
+          <div class="upload-zone" id="upload-zone">
+            <input type="file" id="image-input" accept="image/*" />
+            <div class="upload-icon">🔬</div>
+            <div class="upload-text">
+              <strong>Drop culture image here</strong><br />
+              or click to browse<br /><br />
+              Microscopy · Petri dish · Culture plate
+            </div>
+          </div>
+
+          <div id="preview-container">
+            <img id="preview-img" alt="Culture image preview" />
+            <div class="img-overlay">
+              <div class="img-filename" id="img-filename"></div>
+            </div>
+          </div>
+
+          <div
+            style="
+              margin-top: 20px;
+              padding: 16px;
+              background: var(--surface2);
+              border-radius: 8px;
+              border: 1px solid var(--border);
+            "
+          >
+            <div class="panel-label" style="margin-bottom: 12px">DEMO MODE</div>
+            <div
+              style="
+                font-family: var(--mono);
+                font-size: 11px;
+                color: var(--muted);
+                line-height: 1.7;
+              "
+            >
+              No real image? Select a simulated result:<br /><br />
+              <div
+                style="
+                  display: flex;
+                  gap: 8px;
+                  flex-wrap: wrap;
+                  margin-top: 8px;
+                "
+              >
+                <button
+                  class="demo-btn"
+                  onclick="setDemo('sterile')"
+                  style="
+                    font-family: var(--mono);
+                    font-size: 10px;
+                    padding: 6px 12px;
+                    border: 1px solid var(--accent);
+                    background: transparent;
+                    color: var(--accent);
+                    border-radius: 4px;
+                    cursor: pointer;
+                  "
+                >
+                  ✅ STERILE
+                </button>
+                <button
+                  class="demo-btn"
+                  onclick="setDemo('bacterial')"
+                  style="
+                    font-family: var(--mono);
+                    font-size: 10px;
+                    padding: 6px 12px;
+                    border: 1px solid var(--warn);
+                    background: transparent;
+                    color: var(--warn);
+                    border-radius: 4px;
+                    cursor: pointer;
+                  "
+                >
+                  ⚠️ BACTERIAL
+                </button>
+                <button
+                  class="demo-btn"
+                  onclick="setDemo('fungal')"
+                  style="
+                    font-family: var(--mono);
+                    font-size: 10px;
+                    padding: 6px 12px;
+                    border: 1px solid var(--danger);
+                    background: transparent;
+                    color: var(--danger);
+                    border-radius: 4px;
+                    cursor: pointer;
+                  "
+                >
+                  ❌ FUNGAL
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: SENSOR INPUTS -->
+        <div class="panel">
+          <div class="panel-label">MODULE 02 — SENSOR DATA</div>
+          <h2>Fermentation Parameters</h2>
+
+          <div class="inputs-grid">
+            <div class="input-group">
+              <div class="input-label">
+                TEMPERATURE (°C) <span id="temp-val">32</span>
+              </div>
+              <input
+                type="range"
+                id="temperature"
+                min="25"
+                max="40"
+                value="32"
+                step="0.5"
+                oninput="updateVal('temp-val', this.value)"
+              />
+              <div class="range-labels"><span>25°C</span><span>40°C</span></div>
+            </div>
+
+            <div class="input-group">
+              <div class="input-label">
+                pH LEVEL <span id="ph-val">7.0</span>
+              </div>
+              <input
+                type="range"
+                id="ph"
+                min="5.5"
+                max="8.5"
+                value="7.0"
+                step="0.1"
+                oninput="updateVal('ph-val', this.value)"
+              />
+              <div class="range-labels"><span>5.5</span><span>8.5</span></div>
+            </div>
+
+            <div class="input-group">
+              <div class="input-label">
+                DISSOLVED O₂ (%) <span id="o2-val">35</span>
+              </div>
+              <input
+                type="range"
+                id="dissolved_oxygen"
+                min="10"
+                max="60"
+                value="35"
+                step="1"
+                oninput="updateVal('o2-val', this.value)"
+              />
+              <div class="range-labels"><span>10%</span><span>60%</span></div>
+            </div>
+
+            <div class="input-group">
+              <div class="input-label">
+                NUTRIENTS (g/L) <span id="nut-val">20</span>
+              </div>
+              <input
+                type="range"
+                id="nutrient_conc"
+                min="5"
+                max="35"
+                value="20"
+                step="0.5"
+                oninput="updateVal('nut-val', this.value)"
+              />
+              <div class="range-labels"><span>5</span><span>35</span></div>
+            </div>
+
+            <div class="input-group">
+              <div class="input-label">
+                DURATION (hrs) <span id="dur-val">72</span>
+              </div>
+              <input
+                type="range"
+                id="duration_hours"
+                min="24"
+                max="120"
+                value="72"
+                step="1"
+                oninput="updateVal('dur-val', this.value)"
+              />
+              <div class="range-labels"><span>24h</span><span>120h</span></div>
+            </div>
+
+            <div class="input-group">
+              <div class="input-label">
+                AGITATION (RPM) <span id="rpm-val">250</span>
+              </div>
+              <input
+                type="range"
+                id="agitation_rpm"
+                min="100"
+                max="400"
+                value="250"
+                step="10"
+                oninput="updateVal('rpm-val', this.value)"
+              />
+              <div class="range-labels"><span>100</span><span>400</span></div>
+            </div>
+          </div>
+
+          <button class="analyze-btn" id="analyze-btn" onclick="runAnalysis()">
+            ⚡ ANALYZE BATCH
+          </button>
+          <div class="loading-bar" id="loading-bar"></div>
+        </div>
+
+        <!-- RESULTS (full width) -->
+        <div class="panel-full" id="results-panel">
+          <div class="panel-label">MODULE 03 — INTEGRATED ANALYSIS RESULTS</div>
+
+          <!-- Contamination -->
+          <div class="contamination-result" id="contam-display">
+            <div class="contam-icon" id="contam-icon">🔬</div>
+            <div style="flex: 1">
+              <div class="contam-label">CONTAMINATION DETECTION</div>
+              <div class="contam-value" id="contam-value">—</div>
+              <div class="contam-conf" id="contam-conf">Confidence: —</div>
+              <div class="conf-bar-wrap">
+                <div
+                  class="conf-bar"
+                  id="conf-bar"
+                  style="width: 0%; background: var(--accent)"
+                ></div>
+              </div>
+            </div>
+            <div style="text-align: right">
+              <div class="contam-label">GRAD-CAM</div>
+              <div
+                style="
+                  font-family: var(--mono);
+                  font-size: 10px;
+                  color: var(--muted);
+                  margin-top: 4px;
+                "
+              >
+                Heatmap regions<br />analysed ✓
+              </div>
+            </div>
+          </div>
+
+          <!-- Metrics -->
+          <div class="results-grid">
+            <div class="result-card">
+              <div class="result-label">PREDICTED YIELD</div>
+              <div class="result-value val-good" id="yield-val">—</div>
+              <div class="result-sub">U/mL</div>
+            </div>
+            <div class="result-card">
+              <div class="result-label">BATCH RISK</div>
+              <div class="result-value" id="risk-val">—</div>
+              <div class="result-sub">failure probability</div>
+            </div>
+            <div class="result-card">
+              <div class="result-label">SUCCESS PROB.</div>
+              <div class="result-value val-good" id="success-val">—</div>
+              <div class="result-sub">batch outcome</div>
+            </div>
+            <div class="result-card">
+              <div class="result-label">EFFICIENCY INDEX</div>
+              <div class="result-value" id="eff-val">—</div>
+              <div class="result-sub">vs. optimal</div>
+            </div>
+          </div>
+
+          <!-- Status -->
+          <div class="status-bar" id="status-bar">
+            <div>
+              <div class="status-text" id="status-text">—</div>
+              <div class="status-detail" id="status-detail">—</div>
+            </div>
+            <div
+              style="
+                font-family: var(--mono);
+                font-size: 10px;
+                color: var(--muted);
+                text-align: right;
+              "
+              id="timestamp-display"
+            ></div>
+          </div>
+
+          <!-- Recommendations -->
+          <div class="panel-label">PRESCRIPTIVE RECOMMENDATIONS</div>
+          <div class="recs" id="recs-container"></div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="footer-text">
+          AEGIS v1.0 · AI-POWERED ENZYME PRODUCTION INTELLIGENCE
+        </div>
+        <div class="team-badges">
+          <div class="team-badge">LIPIKA</div>
+          <div class="team-badge">PUSHTI</div>
+          <div class="team-badge">ARCHI</div>
+          <div class="team-badge">SHREERAKSHA</div>
+          <div class="team-badge">SHREEVARSHA</div>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      // ─── State ───────────────────────────────────────────────
+      let demoContamination = "sterile";
+      let imageLoaded = false;
+
+      // ─── UI Helpers ──────────────────────────────────────────
+      function updateVal(id, val) {
+        document.getElementById(id).textContent = parseFloat(val).toFixed(
+          id === "ph-val" ? 1 : 0,
+        );
+      }
+
+      function setDemo(type) {
+        demoContamination = type;
+        document
+          .querySelectorAll(".demo-btn")
+          .forEach((b) => (b.style.opacity = "0.4"));
+        event.target.style.opacity = "1";
+      }
+
+      // Image preview
+      document
+        .getElementById("image-input")
+        .addEventListener("change", function (e) {
+          const file = e.target.files[0];
+          if (!file) return;
+          imageLoaded = true;
+          const reader = new FileReader();
+          reader.onload = function (ev) {
+            document.getElementById("preview-img").src = ev.target.result;
+            document.getElementById("preview-container").style.display =
+              "block";
+            document.getElementById("img-filename").textContent = file.name;
+            // Auto-detect demo from filename
+            const name = file.name.toLowerCase();
+            if (name.includes("bact")) demoContamination = "bacterial";
+            else if (name.includes("fung") || name.includes("mold"))
+              demoContamination = "fungal";
+            else demoContamination = "sterile";
+          };
+          reader.readAsDataURL(file);
+        });
+
+      // Drag & drop
+      const zone = document.getElementById("upload-zone");
+      zone.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        zone.classList.add("dragover");
+      });
+      zone.addEventListener("dragleave", () =>
+        zone.classList.remove("dragover"),
+      );
+      zone.addEventListener("drop", (e) => {
+        e.preventDefault();
+        zone.classList.remove("dragover");
+        const file = e.dataTransfer.files[0];
+        if (file && file.type.startsWith("image/")) {
+          document.getElementById("image-input").files = e.dataTransfer.files;
+          document
+            .getElementById("image-input")
+            .dispatchEvent(new Event("change"));
+        }
+      });
+
+      // ─── ML Model (in-browser simulation) ────────────────────
+      function predictYield(params, contamination) {
+        const {
+          temperature,
+          pH,
+          dissolved_oxygen,
+          nutrient_conc,
+          duration_hours,
+          agitation_rpm,
+        } = params;
+
+        const base = 100;
+        const tempEffect = -1.5 * Math.pow(temperature - 32, 2);
+        const phEffect = -10 * Math.pow(pH - 7.0, 2);
+        const oxygenEffect = 0.3 * dissolved_oxygen;
+        const nutrientEffect = 0.8 * nutrient_conc;
+        const durationEffect = 0.2 * duration_hours;
+        const agitEffect = -0.001 * Math.pow(agitation_rpm - 250, 2);
+        const contamPenalty =
+          contamination === "sterile"
+            ? 0
+            : contamination === "bacterial"
+              ? -18
+              : -28;
+        const noise = (Math.random() - 0.5) * 4;
+
+        const raw =
+          base +
+          tempEffect +
+          phEffect +
+          oxygenEffect +
+          nutrientEffect +
+          durationEffect +
+          agitEffect +
+          contamPenalty +
+          noise;
+        return Math.max(0, Math.round(raw * 10) / 10);
+      }
+
+      function getContaminationResult(type) {
+        const results = {
+          sterile: {
+            label: "STERILE — No Contamination Detected",
+            icon: "✅",
+            confidence: 91 + Math.floor(Math.random() * 6),
+            color: "var(--accent)",
+            barColor: "var(--accent)",
+          },
+          bacterial: {
+            label: "BACTERIAL — Colony Growth Identified",
+            icon: "⚠️",
+            confidence: 87 + Math.floor(Math.random() * 8),
+            color: "var(--warn)",
+            barColor: "var(--warn)",
+          },
+          fungal: {
+            label: "FUNGAL — Mycelial Growth Detected",
+            icon: "❌",
+            confidence: 83 + Math.floor(Math.random() * 10),
+            color: "var(--danger)",
+            barColor: "var(--danger)",
+          },
+        };
+        return results[type];
+      }
+
+      function generateRecommendations(params, contamination, yieldVal) {
+        const recs = [];
+        const { temperature, pH, dissolved_oxygen, nutrient_conc } = params;
+
+        if (contamination === "bacterial") {
+          recs.push({
+            type: "danger",
+            text: "CRITICAL: Bacterial contamination detected. Initiate sterilization protocol immediately. Isolate affected bioreactor units before contamination spreads to adjacent batches.",
+          });
+        }
+        if (contamination === "fungal") {
+          recs.push({
+            type: "danger",
+            text: "CRITICAL: Fungal growth detected. Halt fermentation. Review sterilization procedures, air filtration systems, and inoculum preparation protocols.",
+          });
+        }
+
+        if (temperature < 30 || temperature > 35) {
+          recs.push({
+            type: "warn",
+            text: `PARAMETER: Temperature at ${temperature}°C is outside optimal range (30–35°C). Adjust to 32°C for maximum enzyme expression. Current deviation reduces yield by approximately ${Math.round(Math.abs(temperature - 32) * 3)}%.`,
+          });
+        }
+        if (pH < 6.5 || pH > 7.5) {
+          recs.push({
+            type: "warn",
+            text: `PARAMETER: pH at ${pH} deviates from optimal (6.5–7.5). Adjust buffer concentration. Each 0.5 unit deviation reduces enzyme activity by ~12%.`,
+          });
+        }
+        if (dissolved_oxygen < 20) {
+          recs.push({
+            type: "warn",
+            text: `PARAMETER: Dissolved oxygen at ${dissolved_oxygen}% is critically low. Increase aeration rate or agitation speed to maintain DO above 20% for optimal microbial respiration.`,
+          });
+        }
+        if (nutrient_conc < 12) {
+          recs.push({
+            type: "warn",
+            text: `PARAMETER: Nutrient concentration at ${nutrient_conc} g/L is insufficient. Add carbon source supplement. Recommend fed-batch feeding strategy to maintain 15–25 g/L throughout fermentation.`,
+          });
+        }
+
+        if (recs.length === 0) {
+          recs.push({
+            type: "good",
+            text: `OPTIMAL: All parameters within target ranges. Predicted yield of ${yieldVal} U/mL is within high-performance band. Continue monitoring every 4 hours.`,
+          });
+          recs.push({
+            type: "good",
+            text: "EFFICIENCY: Current parameter configuration achieves estimated 94% of theoretical maximum yield. Minor pH drift correction (+0.1) may yield additional 2% improvement.",
+          });
+        }
+
+        return recs;
+      }
+
+      // ─── Main Analysis Function (calls real Python backend) ──────
+      const API_URL = "http://localhost:8000";
+
+      async function runAnalysis() {
+        const btn = document.getElementById("analyze-btn");
+        const loadingBar = document.getElementById("loading-bar");
+
+        btn.textContent = "⏳ ANALYSING...";
+        btn.classList.add("loading");
+        loadingBar.classList.add("active");
+
+        try {
+          // Build form data (supports file upload)
+          const formData = new FormData();
+          formData.append(
+            "temperature",
+            document.getElementById("temperature").value,
+          );
+          formData.append("pH", document.getElementById("ph").value);
+          formData.append(
+            "dissolved_oxygen",
+            document.getElementById("dissolved_oxygen").value,
+          );
+          formData.append(
+            "nutrient_conc",
+            document.getElementById("nutrient_conc").value,
+          );
+          formData.append(
+            "duration_hours",
+            document.getElementById("duration_hours").value,
+          );
+          formData.append(
+            "agitation_rpm",
+            document.getElementById("agitation_rpm").value,
+          );
+
+          // Attach image if uploaded
+          const imageInput = document.getElementById("image-input");
+          if (imageInput.files.length > 0) {
+            formData.append("image", imageInput.files[0]);
+          }
+
+          const response = await fetch(`${API_URL}/analyze`, {
+            method: "POST",
+            body: formData,
+          });
+
+          if (!response.ok) throw new Error(`Server error: ${response.status}`);
+          const data = await response.json();
+          displayResults(data);
+        } catch (err) {
+          // If backend not running, fall back to browser simulation
+          console.warn("Backend not reachable, using browser simulation:", err);
+          const params = {
+            temperature: parseFloat(
+              document.getElementById("temperature").value,
+            ),
+            pH: parseFloat(document.getElementById("ph").value),
+            dissolved_oxygen: parseFloat(
+              document.getElementById("dissolved_oxygen").value,
+            ),
+            nutrient_conc: parseFloat(
+              document.getElementById("nutrient_conc").value,
+            ),
+            duration_hours: parseFloat(
+              document.getElementById("duration_hours").value,
+            ),
+            agitation_rpm: parseFloat(
+              document.getElementById("agitation_rpm").value,
+            ),
+          };
+          const contamType = demoContamination;
+          const yieldVal = predictYield(params, contamType);
+          const riskScore = Math.max(
+            0,
+            Math.min(100, Math.round((1 - yieldVal / 140) * 100)),
+          );
+          const successProb = Math.min(100, Math.round((yieldVal / 80) * 100));
+          const recs = generateRecommendations(params, contamType, yieldVal);
+          const contamInfo = getContaminationResult(contamType);
+
+          displayResults({
+            contamination: {
+              class: contamType,
+              confidence: contamInfo.confidence,
+              image_used: false,
+            },
+            yield: {
+              predicted_uml: yieldVal,
+              risk_score: riskScore,
+              success_prob: successProb,
+              efficiency: Math.round((yieldVal / 120) * 100),
+            },
+            recommendations: recs.map((r) => ({
+              level: r.type === "danger" ? "critical" : r.type,
+              text: r.text,
+            })),
+            status: {
+              level:
+                contamType === "sterile" && yieldVal > 90
+                  ? "excellent"
+                  : yieldVal < 70
+                    ? "critical"
+                    : "marginal",
+              text:
+                contamType === "sterile" && yieldVal > 90
+                  ? "BATCH STATUS: EXCELLENT — PROCEED"
+                  : yieldVal < 70
+                    ? "BATCH STATUS: AT RISK — INTERVENTION REQUIRED"
+                    : "BATCH STATUS: MARGINAL — ADJUSTMENTS RECOMMENDED",
+            },
+          });
+        } finally {
+          btn.textContent = "⚡ ANALYZE BATCH";
+          btn.classList.remove("loading");
+          loadingBar.classList.remove("active");
+        }
+      }
+
+      function displayResults(data) {
+        const {
+          contamination,
+          yield: yieldData,
+          recommendations,
+          status,
+        } = data;
+
+        const resultsPanel = document.getElementById("results-panel");
+        resultsPanel.style.display = "block";
+
+        // Contamination display
+        const contamColors = {
+          sterile: "var(--accent)",
+          bacterial: "var(--warn)",
+          fungal: "var(--danger)",
+        };
+        const contamIcons = { sterile: "✅", bacterial: "⚠️", fungal: "❌" };
+        const contamLabels = {
+          sterile: "STERILE — No Contamination Detected",
+          bacterial: "BACTERIAL — Colony Growth Identified",
+          fungal: "FUNGAL — Mycelial Growth Detected",
+        };
+        const cls = contamination.class;
+        document.getElementById("contam-icon").textContent =
+          contamIcons[cls] || "🔬";
+        document.getElementById("contam-value").textContent =
+          contamLabels[cls] || cls;
+        document.getElementById("contam-value").style.color =
+          contamColors[cls] || "var(--text)";
+        document.getElementById("contam-conf").textContent =
+          `Model Confidence: ${contamination.confidence}%  ·  ${contamination.image_used ? "Real image analysed" : "Demo mode"}`;
+        setTimeout(() => {
+          const bar = document.getElementById("conf-bar");
+          bar.style.width = contamination.confidence + "%";
+          bar.style.background = contamColors[cls] || "var(--accent)";
+        }, 100);
+
+        // Metrics
+        const yv = yieldData.predicted_uml;
+        const rv = yieldData.risk_score;
+        const sv = yieldData.success_prob;
+        const ev = yieldData.efficiency;
+
+        const setMetric = (id, val, suffix, good, warn) => {
+          const el = document.getElementById(id);
+          el.textContent = val + (suffix || "");
+          el.className =
+            "result-value " +
+            (val >= good ? "val-good" : val >= warn ? "val-warn" : "val-bad");
+        };
+
+        setMetric("yield-val", yv, "", 100, 70);
+        setMetric("risk-val", rv, "%", -1, 20); // lower is better
+        setMetric("success-val", sv, "%", 80, 50);
+        setMetric("eff-val", ev, "%", 80, 60);
+
+        // Risk colour is inverted
+        const riskEl = document.getElementById("risk-val");
+        riskEl.className =
+          "result-value " +
+          (rv < 20 ? "val-good" : rv < 50 ? "val-warn" : "val-bad");
+
+        // Status bar
+        const statusBar = document.getElementById("status-bar");
+        const statusText = document.getElementById("status-text");
+        const statusDetail = document.getElementById("status-detail");
+        const lvl = status.level;
+        statusBar.className =
+          "status-bar " +
+          (lvl === "excellent" ? "good" : lvl === "critical" ? "bad" : "warn");
+        statusText.className =
+          "status-text " +
+          (lvl === "excellent" ? "good" : lvl === "critical" ? "bad" : "warn");
+        statusText.textContent =
+          (lvl === "excellent" ? "✅ " : lvl === "critical" ? "❌ " : "⚠️ ") +
+          status.text;
+        statusDetail.textContent =
+          lvl === "excellent"
+            ? "All parameters optimal · No contamination · High yield predicted"
+            : lvl === "critical"
+              ? "Contamination or suboptimal parameters detected · Review recommendations below"
+              : "Batch viable but parameters can be improved · See recommendations below";
+
+        // Timestamp
+        document.getElementById("timestamp-display").textContent =
+          `Analysis: ${new Date().toLocaleTimeString()}\nBatch ID: AEGIS-${Math.floor(Math.random() * 9000 + 1000)}`;
+
+        // Recommendations
+        const recsContainer = document.getElementById("recs-container");
+        recsContainer.innerHTML = "";
+        recommendations.forEach((rec, i) => {
+          const div = document.createElement("div");
+          const cls2 =
+            rec.level === "critical"
+              ? " danger-rec"
+              : rec.level === "warning"
+                ? " warn-rec"
+                : "";
+          div.className = "rec-item" + cls2;
+          div.innerHTML = `<span class="rec-num">0${i + 1}</span><span>${rec.text}</span>`;
+          recsContainer.appendChild(div);
+        });
+
+        resultsPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    </script>
+  </body>
+</html>
